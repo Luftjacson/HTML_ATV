@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atividades HTML — Versão Interativa</title>
+<style>
+  :root{
+    --bg:#060b17; --ink:#e6e9f2; --muted:#a6b0c3; --panel:#0e1630; --border:#1b2a52;
+    --code:#0a1024; --ok:#22c55e; --info:#38bdf8; --warn:#f59e0b; --danger:#ef4444; --violet:#8b5cf6;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{margin:0; background:
+      radial-gradient(1000px 600px at 0% 0%, #0e1b3e 0%, transparent 60%),
+      radial-gradient(1200px 700px at 100% 0%, #1a0f3a 0%, transparent 60%),
+      linear-gradient(180deg,#071024 0%, #060b17 60%, #060a14 100%);
+      color:var(--ink); font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; overflow:hidden;
+  }
+  .deck{height:100%; position:relative}
+  .slide{position:absolute; inset:0; padding:56px 56px 92px; display:none; flex-direction:column; justify-content:center; gap:18px}
+  .slide.active{display:flex}
+  h1{margin:0; font-size:40px} h2{margin:0; font-size:28px} p{margin:0; font-size:18px}
+  .panel{background:var(--panel); border:1px solid var(--border); border-radius:18px; padding:18px; box-shadow:0 20px 46px rgba(0,0,0,.35)}
+  .two{display:grid; grid-template-columns:1.1fr .9fr; gap:18px}
+  .question{background:#0b1226; border:1px solid #233153; border-radius:14px; padding:16px}
+  .logo{position:absolute; top:12px; right:16px; width:120px; height:auto; filter: drop-shadow(0 8px 14px rgba(0,0,0,.35));}
+  .footer{position:absolute; left:0; right:0; bottom:0; display:flex; align-items:center; justify-content:space-between; padding:10px 16px; color:var(--muted); background:linear-gradient(180deg,transparent,rgba(0,0,0,.3));}
+  .prog{height:8px; background:#132143; border-radius:999px; overflow:hidden; flex:1; margin:0 10px}
+  .prog > i{display:block; height:100%; width:0; background:linear-gradient(90deg,#22c55e,#38bdf8,#8b5cf6)}
+  .nav{display:flex; gap:8px}
+  .btn{background:#22c55e; color:#04140b; border:0; padding:10px 14px; border-radius:12px; font-weight:800; cursor:pointer}
+  .btn.sec{background:#38bdf8; color:#021019}
+  .btn.ghost{background:transparent; border:1px solid #2a3a57; color:var(--ink)}
+  .hint{font-size:12px; color:var(--muted)}
+  .msg{padding:10px 12px; border-radius:10px; margin-top:10px; display:none}
+  .ok{background:rgba(34,197,94,.15); border:1px solid rgba(34,197,94,.4); color:#bbf7d0}
+  .err{background:rgba(239,68,68,.15); border:1px solid rgba(239,68,68,.4); color:#fecaca}
+  .tip{background:rgba(56,189,248,.15); border:1px solid rgba(56,189,248,.4); color:#cfefff}
+  input[type="text"], textarea{width:100%; padding:10px 12px; border-radius:10px; border:1px solid #2a3a57; background:#0b1220; color:#e5e7eb; font-size:16px}
+  label{display:block; margin:8px 0}
+  .options{display:grid; gap:8px; margin-top:10px}
+  .code{background:#0a1024; border:1px solid #1b2a52; color:#dbeafe; padding:12px; border-radius:10px; font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:16px; overflow:auto}
+  .topbar{position:absolute; top:10px; left:10px; display:flex; gap:8px}
+</style>
+</head>
+<body>
+  <div class="deck" id="deck">
+    <img class="logo" src="logo.png" alt="Logo Professor Jacson Luft" />
+    <div class="topbar">
+      <button class="btn sec" id="saveBtn">Salvar respostas</button>
+      <button class="btn ghost" id="clearBtn">Limpar</button>
+      <span class="hint" id="saveStatus"></span>
+    </div>
+
+    <!-- Slide 1: Capa -->
+    <section class="slide active">
+      <h1>Atividades HTML — Versão Interativa</h1>
+      <div class="panel">
+        <p>Responda nos campos, clique em <strong>Verificar</strong> para receber feedback imediato e use <strong>Salvar respostas</strong> (persistência no seu navegador).</p>
+        <p class="hint">Navegue com as setas do teclado (← →) ou os botões do rodapé.</p>
+      </div>
+    </section>
+
+    <!-- Slide 2: Q1 -->
+    <section class="slide">
+      <h2>1) Título na aba do navegador</h2>
+      <div class="question">
+        <p>Qual tag define o título exibido na aba do navegador?</p>
+        <div class="options">
+          <label><input type="radio" name="q1" value="h1"> &lt;h1&gt;</label>
+          <label><input type="radio" name="q1" value="title"> &lt;title&gt;</label>
+          <label><input type="radio" name="q1" value="head"> &lt;head&gt;</label>
+          <label><input type="radio" name="q1" value="meta"> &lt;meta&gt;</label>
+        </div>
+        <button class="btn" onclick="checkQ1()">Verificar</button>
+        <div id="q1msg" class="msg"></div>
+      </div>
+    </section>
+
+    <!-- Slide 3: Q2 -->
+    <section class="slide">
+      <h2>2) Atributo de acessibilidade da imagem</h2>
+      <div class="question">
+        <p>No elemento <code>&lt;img&gt;</code>, qual atributo descreve a imagem para leitores de tela?</p>
+        <div class="options">
+          <label><input type="radio" name="q2" value="src"> src</label>
+          <label><input type="radio" name="q2" value="alt"> alt</label>
+          <label><input type="radio" name="q2" value="href"> href</label>
+          <label><input type="radio" name="q2" value="title"> title</label>
+        </div>
+        <button class="btn" onclick="checkQ2()">Verificar</button>
+        <div id="q2msg" class="msg"></div>
+      </div>
+    </section>
+
+    <!-- Slide 4: Q3 (editar h1) -->
+    <section class="slide">
+      <h2>3) Edite o título principal (h1)</h2>
+      <div class="question">
+        <p>No seu HTML, atualize o título para: <strong>Colégio Pato Bragado — HTML Aula</strong>.</p>
+        <div class="code">&lt;h1&gt;Colégio Pato Bragado&lt;/h1&gt;</div>
+        <p>Digite abaixo o código final do &lt;h1&gt;:</p>
+        <input type="text" id="q3" placeholder="&lt;h1&gt;...&lt;/h1&gt;">
+        <button class="btn" onclick="checkQ3()">Verificar</button>
+        <div id="q3msg" class="msg"></div>
+      </div>
+    </section>
+
+    <!-- Slide 5: Q4 (preencher atributos) -->
+    <section class="slide">
+      <h2>4) Complete os atributos da imagem</h2>
+      <div class="question">
+        <p>Complete os atributos para a linha abaixo:</p>
+        <div class="code">&lt;img ____="foto.jpg" ____="Foto da turma"&gt;</div>
+        <div class="two">
+          <input type="text" id="q4a" placeholder="atributo 1 (ex.: src)">
+          <input type="text" id="q4b" placeholder="atributo 2 (ex.: alt)">
+        </div>
+        <button class="btn" onclick="checkQ4()">Verificar</button>
+        <div id="q4msg" class="msg"></div>
+      </div>
+    </section>
+
+    <!-- Slide 6: Q5 (criar bloco) -->
+    <section class="slide">
+      <h2>5) Crie um novo bloco de turma</h2>
+      <div class="question">
+        <p>Escreva o HTML de um novo bloco <code>&lt;div class="turma"&gt;</code> para <strong>Primeiro Ano A</strong>, com título, parágrafo e imagem.</p>
+        <textarea id="q5" rows="8" placeholder="&lt;div class='turma'&gt;&#10;  ...&#10;&lt;/div&gt;"></textarea>
+        <button class="btn" onclick="checkQ5()">Verificar</button>
+        <div id="q5msg" class="msg"></div>
+        <p class="hint">Dica: siga o padrão das outras turmas.</p>
+      </div>
+    </section>
+
+    <!-- NOVO Slide 7: Q6 (Perguntas Teóricas) -->
+    <section class="slide">
+      <h2>6) Perguntas Teóricas</h2>
+      <div class="question">
+        <p>Responda de forma breve e objetiva:</p>
+        <label for="q6a">a) Qual a função da tag <code>&lt;meta charset="UTF-8"&gt;</code>?</label>
+        <input type="text" id="q6a" placeholder="Sua resposta...">
+        <label for="q6b">b) Para que serve a tag <code>&lt;meta name="viewport" ...&gt;</code> no celular?</label>
+        <input type="text" id="q6b" placeholder="Sua resposta...">
+        <label for="q6c">c) Por que o atributo <code>alt</code> é importante nas imagens?</label>
+        <input type="text" id="q6c" placeholder="Sua resposta...">
+        <label for="q6d">d) O que acontece se omitirmos a tag <code>&lt;title&gt;</code>?</label>
+        <input type="text" id="q6d" placeholder="Sua resposta...">
+        <div class="msg tip" id="q6msg" style="display:block;">Dica: foque em acessibilidade, responsividade e interpretação do navegador.</div>
+      </div>
+    </section>
+
+    <!-- NOVO Slide 8: Q7 (Desafio Extra) -->
+    <section class="slide">
+      <h2>7) Desafio Extra — Escreva um HTML simples</h2>
+      <div class="question">
+        <p>Escreva um HTML (somente o corpo principal) com: <strong>um &lt;h1&gt;</strong> com seu nome, <strong>um &lt;p&gt;</strong> com uma frase sobre você e <strong>uma &lt;img&gt;</strong> com <code>alt</code> descritivo.</p>
+        <textarea id="q7" rows="10" placeholder="Ex.:&#10;&lt;h1&gt;Seu Nome&lt;/h1&gt;&#10;&lt;p&gt;Uma frase sobre você.&lt;/p&gt;&#10;&lt;img src='minha-foto.jpg' alt='Descrição da imagem'&gt;"></textarea>
+        <div class="msg tip" style="display:block;">Dica: mantenha a estrutura correta das tags de abertura e fechamento.</div>
+      </div>
+    </section>
+
+    <!-- Slide 9: Export -->
+    <section class="slide">
+      <h2>Exportar respostas</h2>
+      <div class="panel">
+        <p>Clique para gerar um arquivo de texto com suas respostas.</p>
+        <button class="btn sec" onclick="exportAnswers()">Baixar respostas (.txt)</button>
+        <div id="exportStatus" class="hint" style="margin-top:10px"></div>
+      </div>
+    </section>
+
+    <!-- Rodapé -->
+    <div class="footer">
+      <span class="hint">← Anterior • Próximo →  |  Espaço também avança</span>
+      <div class="prog"><i id="bar"></i></div>
+      <div class="nav">
+        <button class="btn ghost" onclick="prev()">Anterior</button>
+        <button class="btn" onclick="next()">Próximo</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+(function(){
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const bar = document.getElementById('bar');
+  const saveBtn = document.getElementById('saveBtn');
+  const clearBtn = document.getElementById('clearBtn');
+  const saveStatus = document.getElementById('saveStatus');
+  let i = 0;
+
+  function show(n){
+    i = Math.max(0, Math.min(slides.length-1, n));
+    slides.forEach((s,idx)=> s.classList.toggle('active', idx===i));
+    if(bar) bar.style.width = ((i+1)/slides.length*100)+'%';
+  }
+  function next(){ show(i+1) }
+  function prev(){ show(i-1) }
+  window.next = next; window.prev = prev;
+  document.addEventListener('keydown', e=>{
+    const tag = document.activeElement.tagName.toLowerCase();
+    if (tag === 'input' || tag === 'textarea') return; // Evita avanço quando digitando
+    if(e.key==='ArrowRight' || e.key===' '){ next() }
+    if(e.key==='ArrowLeft'){ prev() }
+  });
+  show(0);
+
+  // Helpers
+  function showMsg(id, ok, text){
+    const el = document.getElementById(id);
+    el.className = 'msg ' + (ok ? 'ok' : 'err');
+    el.textContent = text;
+    el.style.display = 'block';
+  }
+
+  // Checkers
+  window.checkQ1 = function(){
+    const v = (document.querySelector('input[name="q1"]:checked')||{}).value||'';
+    const ok = v.toLowerCase() === 'title';
+    showMsg('q1msg', ok, ok ? '✔ Correto! A tag <title> define o título da aba.' : '✖ Quase! Dica: não é um título visível na página.');
+  }
+
+  window.checkQ2 = function(){
+    const v = (document.querySelector('input[name="q2"]:checked')||{}).value||'';
+    const ok = v.toLowerCase() === 'alt';
+    showMsg('q2msg', ok, ok ? '✔ Correto! O atributo alt descreve a imagem.' : '✖ Tente de novo. Lembre do atributo usado para acessibilidade.');
+  }
+
+  window.checkQ3 = function(){
+    const v = (document.getElementById('q3').value||'').trim().toLowerCase().replace(/\s+/g,' ');
+    const target = '<h1>colégio pato bragado — html aula</h1>';
+    const ok = v === target;
+    showMsg('q3msg', ok, ok ? '✔ Perfeito!' : '✖ Compare com o modelo pedido e mantenha as tags <h1>...</h1>.');
+  }
+
+  window.checkQ4 = function(){
+    const a = (document.getElementById('q4a').value||'').trim().toLowerCase();
+    const b = (document.getElementById('q4b').value||'').trim().toLowerCase();
+    const ok = (a==='src' && b==='alt'); // ordem correta para este exercício
+    showMsg('q4msg', ok, ok ? '✔ Boa! src aponta o arquivo e alt descreve a imagem.' : '✖ Quase. Lembre: src = endereço da imagem; alt = descrição.');
+  }
+
+  window.checkQ5 = function(){
+    const v = (document.getElementById('q5').value||'').toLowerCase();
+    const hasDiv = /<\s*div[^>]*class\s*=\s*["']turma["'][^>]*>/i.test(v);
+    const hasH2 = /<\s*h2[^>]*>.*<\/\s*h2\s*>/i.test(v);
+    const hasP = /<\s*p[^>]*>.*<\/\s*p\s*>/i.test(v);
+    const hasImg = /<\s*img[^>]*src\s*=\s*["'][^"']+["'][^>]*alt\s*=\s*["'][^"']+["'][^>]*>/i.test(v);
+    const ok = hasDiv && hasH2 && hasP && hasImg;
+    showMsg('q5msg', ok, ok ? '✔ Excelente! Sua estrutura está completa.' : '✖ Faltou algo. Garanta <div class="turma">, <h2>, <p> e <img src="..." alt="...">.');
+  }
+
+  // Save / Load
+  const textFields = ['q3','q4a','q4b','q5','q6a','q6b','q6c','q6d','q7'];
+  function save(){
+    const data = {
+      q1: (document.querySelector('input[name="q1"]:checked')||{}).value||'',
+      q2: (document.querySelector('input[name="q2"]:checked')||{}).value||'',
+      q3: document.getElementById('q3').value||'',
+      q4a: document.getElementById('q4a').value||'',
+      q4b: document.getElementById('q4b').value||'',
+      q5: document.getElementById('q5').value||'',
+      q6a: document.getElementById('q6a').value||'',
+      q6b: document.getElementById('q6b').value||'',
+      q6c: document.getElementById('q6c').value||'',
+      q6d: document.getElementById('q6d').value||'',
+      q7: document.getElementById('q7').value||''
+    };
+    localStorage.setItem('html_interactive_answers', JSON.stringify(data));
+    saveStatus.textContent = 'Respostas salvas!';
+    setTimeout(()=> saveStatus.textContent = '', 2500);
+  }
+  function load(){
+    try{
+      const data = JSON.parse(localStorage.getItem('html_interactive_answers')||'{}');
+      if(!data) return;
+      if(data.q1){ const el = document.querySelector(`input[name="q1"][value="${data.q1}"]`); if(el) el.checked = true; }
+      if(data.q2){ const el = document.querySelector(`input[name="q2"][value="${data.q2}"]`); if(el) el.checked = true; }
+      textFields.forEach(id=>{ if(data[id]){ const el = document.getElementById(id); if(el) el.value = data[id]; } });
+    }catch(e){}
+  }
+  function clearAll(){
+    localStorage.removeItem('html_interactive_answers');
+    document.querySelectorAll('input[type="radio"]').forEach(r=> r.checked=false);
+    textFields.forEach(id=>{ const el=document.getElementById(id); if(el) el.value=''; });
+    saveStatus.textContent = 'Respostas limpas.';
+    setTimeout(()=> saveStatus.textContent = '', 2000);
+  }
+  saveBtn.addEventListener('click', save);
+  clearBtn.addEventListener('click', clearAll);
+  load();
+
+  // Export
+  window.exportAnswers = function(){
+    const data = JSON.parse(localStorage.getItem('html_interactive_answers')||'{}');
+    const text = `Atividades HTML — Respostas
+1) q1: ${data.q1||''}
+2) q2: ${data.q2||''}
+3) q3: ${data.q3||''}
+4) q4: ${data.q4a||''}, ${data.q4b||''}
+5) q5:
+${(data.q5||'')}
+
+6) Perguntas Teóricas
+a) ${data.q6a||''}
+b) ${data.q6b||''}
+c) ${data.q6c||''}
+d) ${data.q6d||''}
+
+7) Desafio Extra
+${(data.q7||'')}
+`;
+    const blob = new Blob([text], {type:'text/plain'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = 'respostas_html.txt';
+    document.body.appendChild(a); a.click();
+    URL.revokeObjectURL(url); a.remove();
+    document.getElementById('exportStatus').textContent = 'Arquivo gerado!';
+  }
+})();
+</script>
+</body>
+</html>
